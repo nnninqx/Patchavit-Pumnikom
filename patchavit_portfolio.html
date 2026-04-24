@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patchavit Pumnikom — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--r1:#c8102e;--r2:#8b0000;--r3:#3d0000;--font:'Outfit',sans-serif;--mono:'Space Mono',monospace;}
+  body{background:#0d0000;color:#f5f0f0;font-family:var(--font);font-size:15px;line-height:1.6;}
+  .shell{max-width:720px;margin:0 auto;padding-bottom:60px;}
+  .hero{background:linear-gradient(135deg,#1a0000 0%,#6b0000 40%,#c8102e 100%);padding:36px 32px 30px;border-radius:0 0 24px 24px;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.04);}
+  .hero::after{content:'';position:absolute;bottom:-40px;left:30%;width:160px;height:160px;border-radius:50%;background:rgba(0,0,0,.15);}
+  .hero-inner{position:relative;z-index:1;}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}
+  .status{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:11px;font-family:var(--mono);margin-bottom:14px;}
+  .dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 2s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .h-name{font-size:30px;font-weight:700;letter-spacing:-.5px;line-height:1.15;color:#fff;}
+  .h-name span{color:rgba(255,200,200,.7);font-weight:300;}
+  .h-role{font-size:11px;font-family:var(--mono);color:rgba(255,200,200,.6);margin:8px 0 12px;letter-spacing:1px;}
+  .h-summary{font-size:13px;color:rgba(255,240,240,.75);line-height:1.7;max-width:400px;}
+  .badges{display:flex;flex-direction:column;gap:8px;flex-shrink:0;}
+  .badge{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 18px;text-align:center;min-width:92px;}
+  .badge-num{font-size:24px;font-weight:700;color:#fff;font-family:var(--mono);line-height:1;}
+  .badge-lbl{font-size:9px;color:rgba(255,200,200,.6);font-family:var(--mono);margin-top:3px;letter-spacing:1px;}
+  .nav-wrap{background:linear-gradient(135deg,#1a0000,#5a0000);border-bottom:1px solid rgba(200,16,46,.3);position:sticky;top:0;z-index:100;}
+  .nav{display:flex;max-width:720px;margin:0 auto;}
+  .tab-btn{background:none;border:none;border-bottom:2px solid transparent;font-family:var(--font);font-size:13px;font-weight:500;color:rgba(255,180,180,.5);padding:14px 20px;cursor:pointer;transition:all .2s;flex:1;letter-spacing:.3px;}
+  .tab-btn:hover{color:rgba(255,200,200,.85);}
+  .tab-btn.active{color:#fff;border-bottom-color:#c8102e;background:rgba(200,16,46,.1);}
+  .content{padding:0 8px;}
+  .section{display:none;padding-top:28px;}
+  .section.active{display:block;}
+  .sec-label{font-size:9px;font-family:var(--mono);letter-spacing:3px;color:rgba(200,16,46,.8);text-transform:uppercase;margin-bottom:12px;margin-top:32px;display:flex;align-items:center;gap:8px;}
+  .sec-label:first-child{margin-top:0;}
+  .sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(200,16,46,.4),transparent);}
+  .pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;}
+  .pill{font-size:11px;padding:4px 11px;border-radius:20px;font-family:var(--mono);}
+  .pill-r{background:rgba(200,16,46,.15);color:#ff8080;border:1px solid rgba(200,16,46,.35);}
+  .pill-w{background:rgba(255,255,255,.06);color:rgba(255,220,220,.8);border:1px solid rgba(255,255,255,.12);}
+  .pill-d{background:rgba(0,0,0,.3);color:rgba(200,160,160,.7);border:1px solid rgba(255,255,255,.08);}
+  .card{background:linear-gradient(135deg,rgba(40,0,0,.6) 0%,rgba(20,0,0,.8) 100%);border:1px solid rgba(200,16,46,.2);border-radius:14px;padding:18px 20px;margin-bottom:10px;transition:border-color .2s,transform .15s;}
+  .card:hover{border-color:rgba(200,16,46,.55);transform:translateY(-1px);}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;}
+  .card-company{font-size:15px;font-weight:600;color:#fff;}
+  .card-role{font-size:12px;color:#ff8080;margin-top:3px;}
+  .card-date{font-size:10px;font-family:var(--mono);color:rgba(200,150,150,.6);white-space:nowrap;text-align:right;}
+  .card-now{font-size:9px;background:rgba(200,16,46,.25);color:#ff8080;border:1px solid rgba(200,16,46,.4);border-radius:20px;padding:2px 8px;font-family:var(--mono);margin-top:5px;display:inline-block;letter-spacing:.5px;}
+  .card-body{font-size:13px;color:rgba(230,200,200,.7);line-height:1.65;}
+  .card-body li{list-style:none;padding-left:16px;position:relative;margin-bottom:5px;}
+  .card-body li::before{content:"›";position:absolute;left:0;color:#c8102e;font-size:18px;line-height:1.3;}
+  .skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .skill-block{background:linear-gradient(135deg,rgba(30,0,0,.7),rgba(15,0,0,.9));border:1px solid rgba(200,16,46,.2);border-radius:12px;padding:14px 16px;}
+  .skill-cat{font-size:9px;font-family:var(--mono);letter-spacing:2px;color:rgba(255,100,100,.6);text-transform:uppercase;margin-bottom:10px;}
+  .bar-wrap{margin-bottom:8px;}
+  .bar-top{display:flex;justify-content:space-between;font-size:12px;color:rgba(230,200,200,.8);margin-bottom:4px;}
+  .bar-pct{font-family:var(--mono);font-size:11px;color:#ff8080;}
+  .bar-bg{height:3px;background:rgba(255,255,255,.07);border-radius:3px;}
+  .bar-fill{height:3px;border-radius:3px;background:linear-gradient(90deg,#8b0000,#c8102e);}
+  .bar-fill.w{background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,.7));}
+  .cert-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(200,16,46,.12);}
+  .cert-num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#8b0000,#c8102e);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;font-family:var(--mono);}
+  .cert-name{font-size:13px;font-weight:500;color:rgba(240,220,220,.9);}
+  .cert-sub{font-size:11px;color:rgba(180,130,130,.6);margin-top:2px;}
+  .score-hero{background:linear-gradient(135deg,rgba(139,0,0,.4),rgba(200,16,46,.2));border:1px solid rgba(200,16,46,.3);border-radius:16px;padding:24px;margin-bottom:14px;display:flex;align-items:center;gap:24px;}
+  .score-big{font-size:60px;font-weight:700;font-family:var(--mono);background:linear-gradient(135deg,#ff4444,#ffffff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+  .score-text{font-size:13px;color:rgba(230,200,200,.75);line-height:1.7;}
+  .box{border-radius:12px;padding:16px 18px;margin-bottom:10px;}
+  .box-r{background:rgba(200,16,46,.1);border:1px solid rgba(200,16,46,.25);}
+  .box-g{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);}
+  .box-head{font-size:9px;font-family:var(--mono);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+  .box-head.red{color:#ff8080;}
+  .box-head.gray{color:rgba(200,160,160,.5);}
+  .box-li{font-size:13px;color:rgba(220,190,190,.7);padding-left:16px;position:relative;margin-bottom:5px;}
+  .box-li::before{content:"✓";position:absolute;left:0;color:#c8102e;font-size:11px;line-height:1.7;}
+  .box-li.warn::before{content:"○";color:rgba(200,150,150,.4);}
+  .lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media(max-width:600px){
+    .hero-top{flex-direction:column;}
+    .badges{flex-direction:row;}
+    .skill-grid{grid-template-columns:1fr;}
+    .lang-grid{grid-template-columns:1fr;}
+    .score-hero{flex-direction:column;gap:12px;}
+    .tab-btn{font-size:12px;padding:12px 10px;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <div class="status"><span class="dot"></span>Employed · DIC Siam Chemical Industry</div>
+          <div class="h-name">Patchavit <span>Pumnikom</span></div>
+          <div class="h-role">MECHATRONICS & AUTOMATION ENGINEER</div>
+          <div class="h-summary">Control systems specialist with DCS, PLC & SCADA expertise. First Class Honors graduate driving Kaizen-based automation in chemical plant operations.</div>
+        </div>
+        <div class="badges">
+          <div class="badge"><div class="badge-num">3.65</div><div class="badge-lbl">GPAX</div></div>
+          <div class="badge"><div class="badge-num">950</div><div class="badge-lbl">TOEIC</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-wrap">
+    <div class="nav">
+      <button class="tab-btn active" onclick="go('overview',this)">Overview</button>
+      <button class="tab-btn" onclick="go('experience',this)">Experience</button>
+      <button class="tab-btn" onclick="go('skills',this)">Skills</button>
+      <button class="tab-btn" onclick="go('interview',this)">Interview</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- OVERVIEW -->
+    <div class="section active" id="tab-overview">
+      <div class="sec-label">Core Technologies</div>
+      <div class="pill-row">
+        <span class="pill pill-r">Yokogawa CENTUM VP</span>
+        <span class="pill pill-r">PLC Programming</span>
+        <span class="pill pill-r">SCADA</span>
+        <span class="pill pill-w">Python</span>
+        <span class="pill pill-w">Power BI</span>
+        <span class="pill pill-w">MySQL</span>
+        <span class="pill pill-w">n8n</span>
+        <span class="pill pill-d">Excel VBA/Macros</span>
+        <span class="pill pill-d">LoRaWAN IIoT</span>
+        <span class="pill pill-d">RS-485 Comm</span>
+        <span class="pill pill-d">AutoCAD</span>
+        <span class="pill pill-d">KNIME</span>
+      </div>
+      <div class="sec-label">Education</div>
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-company">King Mongkut's Institute of Technology Ladkrabang</div>
+            <div class="card-role">B.Eng. Mechatronics & Automation — Instrumentation & Control</div>
+          </div>
+          <div class="card-date">Aug 2021<br>Apr 2025</div>
+        </div>
+        <div class="card-body">
+          <li>First Class Honors · GPAX 3.65 · 149 credits earned</li>
+          <li>Associate Leader, Instrumentation & Control Engineering Department</li>
+          <li>Teacher Assistant — Foundation English 1 & 2, Recreational Activities</li>
+          <li>Dual scholarship: KMITL Annual Institutional + DIC Siam Chemical Industry</li>
+        </div>
+      </div>
+      <div class="sec-label">Languages</div>
+      <div class="lang-grid">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-company">🇹🇭 ภาษาไทย</div>
+          <div class="card-role" style="margin-top:6px;">Native Speaker</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-company">🇬🇧 English</div>
+          <div class="card-role" style="margin-top:6px;">Advanced · CEFR C1 · TOEIC 950/990</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="section" id="tab-experience">
+      <div class="sec-label">Professional Experience</div>
+      <div class="card" style="border-left:3px solid #c8102e;">
+        <div class="card-top">
+          <div>
+            <div class="card-company">DIC Siam Chemical Industry</div>
+            <div class="card-role">Control System Engineer (DCS)</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="card-date">May 2025</div>
+            <div class="card-now">● CURRENT</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <li>Optimized chemical plant automation using Yokogawa CENTUM VP, PLC & SCADA</li>
+          <li>Managed instrumentation selection & configuration for stable process control</li>
+          <li>Supervised on-site installation of field instruments, control panels & electrical systems</li>
+          <li>Improved reliability & safety via Kaizen & MP strategies — automated data management & control logic</li>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-company">DIC Siam Chemical Industry</div>
+            <div class="card-role">Trainee Engineer — Co-op & Summer Internship</div>
+          </div>
+          <div class="card-date">May – Oct 2024</div>
+        </div>
+        <div class="card-body">
+          <li>Cross-functional understanding of Chemical, Mechanical, Electrical & Civil systems for DCS monitoring</li>
+          <li>Installed LoRaWAN IIoT — vibration, temperature & steam trap wireless monitoring</li>
+          <li>Integrated filtration, weighing & packing chemical resin process</li>
+          <li>RS-485 communication: weighing scale & packaging machine → Yokogawa DCS via PLC</li>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-company">Thermo Tracer</div>
+            <div class="card-role">Electrical Technician (Part-Time)</div>
+          </div>
+          <div class="card-date">Dec 2022 – Jul 2023</div>
+        </div>
+        <div class="card-body">
+          <li>Predictive maintenance & electrical inspections to detect equipment failures</li>
+          <li>Ensured safety, accurate reporting & enhanced system reliability</li>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section" id="tab-skills">
+      <div class="sec-label">Technical Proficiency</div>
+      <div class="skill-grid">
+        <div class="skill-block">
+          <div class="skill-cat">Control Systems</div>
+          <div class="bar-wrap"><div class="bar-top"><span>Yokogawa DCS</span><span class="bar-pct">95%</span></div><div class="bar-bg"><div class="bar-fill" style="width:95%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-top"><span>PLC (Mitsubishi/Siemens)</span><span class="bar-pct">90%</span></div><div class="bar-bg"><div class="bar-fill" style="width:90%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-top"><span>SCADA</span><span class="bar-pct">85%</span></div><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div></div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-cat">Data & Programming</div>
+          <div class="bar-wrap"><div class="bar-top"><span>Excel VBA / Macros</span><span class="bar-pct">90%</span></div><div class="bar-bg"><div class="bar-fill w" style="width:90%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-top"><span>Python</span><span class="bar-pct">70%</span></div><div class="bar-bg"><div class="bar-fill w" style="width:70%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-top"><span>Power BI / MySQL</span><span class="bar-pct">65%</span></div><div class="bar-bg"><div class="bar-fill w" style="width:65%"></div></div></div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-cat">Automation & IIoT</div>
+          <div class="bar-wrap"><div class="bar-top"><span>LoRaWAN IIoT</span><span class="bar-pct">80%</span></div><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-top"><span>Factory I/O</span><span class="bar-pct">75%</span></div><div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-top"><span>n8n Automation</span><span class="bar-pct">70%</span></div><div class="bar-bg"><div class="bar-fill" style="width:70%"></div></div></div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-cat">Languages</div>
+          <div class="bar-wrap"><div class="bar-top"><span>Thai (Native)</span><span class="bar-pct">100%</span></div><div class="bar-bg"><div class="bar-fill w" style="width:100%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-top"><span>English (C1 · 950)</span><span class="bar-pct">95%</span></div><div class="bar-bg"><div class="bar-fill w" style="width:95%"></div></div></div>
+        </div>
+      </div>
+      <div class="sec-label">Licenses & Certifications</div>
+      <div class="cert-row"><div class="cert-num">01</div><div><div class="cert-name">Professional Practice Associate Electrical Engineer (Power)</div><div class="cert-sub">Licensed — Power Engineering</div></div></div>
+      <div class="cert-row"><div class="cert-num">02</div><div><div class="cert-name">AI & Machine Learning for Advanced Semiconductor & Wafer Technology</div><div class="cert-sub">Professional Training</div></div></div>
+      <div class="cert-row"><div class="cert-num">03</div><div><div class="cert-name">Basic & Advanced PLC Training Program (GX Works3)</div><div class="cert-sub">Mitsubishi Electric</div></div></div>
+      <div class="cert-row"><div class="cert-num">04</div><div><div class="cert-name">Tokyo Tech-Asia Young Scientist & Engineer Study Program</div><div class="cert-sub">Tokyo Tech-AYSEAS 2022</div></div></div>
+      <div class="cert-row"><div class="cert-num">05</div><div><div class="cert-name">"From Gen Z to be CEO" · StrengthsFinder (GROW Model)</div><div class="cert-sub">DITP · Gallup</div></div></div>
+    </div>
+
+    <!-- INTERVIEW -->
+    <div class="section" id="tab-interview">
+      <div class="sec-label">Interview Assessment</div>
+      <div class="score-hero">
+        <div class="score-big">81%</div>
+        <div class="score-text">High technical competency in control systems engineering. Strong integrity, proven cost-reduction track record, and excellent documentation skills.</div>
+      </div>
+      <div class="pill-row" style="margin-bottom:16px;">
+        <span class="pill pill-r">PLC Programming</span>
+        <span class="pill pill-r">DCS System Management</span>
+        <span class="pill pill-w">Data Analysis & Optimization</span>
+        <span class="pill pill-w">Technical Documentation</span>
+        <span class="pill pill-d">VBA & Macro for Excel</span>
+        <span class="pill pill-d">On-the-Job Training</span>
+      </div>
+      <div class="box box-r">
+        <div class="box-head red">Strengths</div>
+        <div class="box-li">Systematic analysis & resolution of complex technical issues</div>
+        <div class="box-li">Outcome-focused — proven cost savings & efficiency improvements</div>
+        <div class="box-li">Strong ethics and workplace safety standards</div>
+        <div class="box-li">Skilled at structured documentation and knowledge transfer</div>
+      </div>
+      <div class="box box-g">
+        <div class="box-head gray">Areas to Develop</div>
+        <div class="box-li warn">Organizational experience still early-stage (11 months)</div>
+        <div class="box-li warn">Executive-level strategic communication needs further development</div>
+      </div>
+      <div class="sec-label">Recommended Next Steps</div>
+      <div class="card">
+        <div class="card-body">
+          <li>Enroll in Project Management Professional (PMP) training</li>
+          <li>Participate in strategic planning beyond troubleshooting roles</li>
+          <li>Develop executive-level persuasion and presentation skills</li>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function go(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
